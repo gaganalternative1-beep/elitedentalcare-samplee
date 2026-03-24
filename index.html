@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Dental Care — Koramangala, Bangalore</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0b4f4a;
+  --teal-mid:#1a7068;
+  --teal-light:#e8f4f2;
+  --teal-dark:#073532;
+  --gold:#c9a84c;
+  --gold-light:#f5edd6;
+  --white:#fafaf8;
+  --off:#f2f0eb;
+  --ink:#1a1a18;
+  --muted:#6b6b63;
+  --border:#ddd9d0;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--white);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--off)}
+::-webkit-scrollbar-thumb{background:var(--teal)}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:68px;
+  background:rgba(250,250,248,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,0.07)}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:600;color:var(--teal);
+  letter-spacing:0.02em;text-decoration:none;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--muted);
+  text-decoration:none;transition:color 0.2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;
+  height:1px;background:var(--teal);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.25s;
+}
+.nav-links a:hover{color:var(--teal)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--teal);color:#fff;
+  padding:0.5rem 1.3rem;font-size:0.77rem;
+  font-weight:500;letter-spacing:0.06em;
+  text-transform:uppercase;text-decoration:none;
+  transition:background 0.2s,transform 0.15s;
+}
+.nav-cta:hover{background:var(--teal-mid);transform:translateY(-1px)}
+.hamburger{
+  display:none;cursor:pointer;
+  flex-direction:column;gap:5px;
+  background:none;border:none;padding:6px;
+}
+.hamburger span{
+  width:22px;height:2px;background:var(--ink);
+  display:block;transition:all 0.3s;transform-origin:center;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{
+  display:none;
+  position:fixed;top:68px;left:0;right:0;
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:1.5rem 5vw 2rem;
+  flex-direction:column;
+  z-index:199;
+  box-shadow:0 20px 40px rgba(0,0,0,0.07);
+  opacity:0;transform:translateY(-8px);
+  transition:opacity 0.3s,transform 0.3s;
+}
+.mobile-menu.open{display:flex;opacity:1;transform:translateY(0)}
+.mobile-menu a{
+  font-size:0.9rem;font-weight:500;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--ink);text-decoration:none;
+  padding:1rem 0;border-bottom:1px solid var(--border);
+  transition:color 0.2s;
+}
+.mobile-menu a.mob-cta{
+  border:none;background:var(--teal);color:#fff;
+  padding:1rem 1.5rem;margin-top:1rem;text-align:center;
+}
+.mobile-menu a:hover{color:var(--teal)}
+.mobile-menu a.mob-cta:hover{background:var(--teal-mid);color:#fff}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:grid;
+  grid-template-columns:1fr 1fr;
+  padding-top:68px;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:7vw 5vw 7vw 8vw;
+  background:var(--white);position:relative;z-index:1;
+}
+.hero-left::after{
+  content:'';position:absolute;right:0;top:12%;bottom:12%;
+  width:1px;background:var(--border);
+}
+.hero-tag{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:0.8rem;margin-bottom:1.4rem;
+  opacity:0;animation:fadeUp 0.6s 0.1s ease forwards;
+}
+.hero-tag::before{content:'';width:26px;height:1px;background:var(--gold)}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,4.8vw,4.5rem);
+  font-weight:300;line-height:1.08;color:var(--ink);margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp 0.7s 0.2s ease forwards;
+}
+.hero-h1 em{font-style:italic;color:var(--teal)}
+.hero-sub{
+  font-size:0.92rem;color:var(--muted);font-weight:300;
+  max-width:390px;line-height:1.85;margin-bottom:2.4rem;
+  opacity:0;animation:fadeUp 0.7s 0.3s ease forwards;
+}
+.hero-actions{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.7s 0.4s ease forwards;
+}
+.btn-primary{
+  background:var(--teal);color:#fff;
+  padding:0.9rem 2rem;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:0.81rem;
+  font-weight:500;letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.2s;display:inline-block;
+}
+.btn-primary:hover{background:var(--teal-mid);transform:translateY(-2px);box-shadow:0 8px 24px rgba(11,79,74,0.22)}
+.btn-ghost{
+  background:transparent;color:var(--teal);
+  padding:0.9rem 2rem;border:1px solid var(--teal);
+  font-family:'Outfit',sans-serif;font-size:0.81rem;
+  font-weight:500;letter-spacing:0.07em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.2s;display:inline-block;
+}
+.btn-ghost:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:2rem;margin-top:3rem;
+  padding-top:2rem;border-top:1px solid var(--border);
+  opacity:0;animation:fadeUp 0.7s 0.5s ease forwards;
+}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;font-weight:600;color:var(--teal);line-height:1;
+}
+.stat-label{font-size:0.69rem;color:var(--muted);margin-top:0.25rem;letter-spacing:0.06em;text-transform:uppercase}
+.hero-right{position:relative;overflow:hidden;background:var(--teal-dark)}
+.hero-photo-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=900&q=80') center/cover;
+  transition:transform 0.1s linear;
+  opacity:0;animation:photoReveal 1.2s 0.3s ease forwards;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(7,53,50,0.5),rgba(7,53,50,0.82));
+}
+.hero-card{
+  position:absolute;bottom:2rem;left:2rem;right:2rem;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  padding:1.8rem;backdrop-filter:blur(10px);
+  opacity:0;animation:fadeUp 0.8s 0.6s ease forwards;
+}
+.hero-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:400;color:#fff;margin-bottom:0.35rem;
+}
+.hero-card-addr{font-size:0.77rem;color:rgba(255,255,255,0.5);margin-bottom:1.2rem}
+.hero-hours{display:flex;flex-direction:column;gap:0.38rem;margin-bottom:1.1rem}
+.hour-row{
+  display:flex;justify-content:space-between;
+  font-size:0.77rem;color:rgba(255,255,255,0.68);
+  padding-bottom:0.38rem;border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.hour-row:last-child{border:none;padding:0}
+.hour-row strong{color:rgba(255,255,255,0.9);font-weight:500}
+.hero-phones{display:flex;flex-direction:column;gap:0.32rem}
+.h-phone{
+  font-size:0.79rem;color:var(--gold);font-weight:500;
+  text-decoration:none;transition:color 0.2s;
+}
+.h-phone:hover{color:#fff}
+
+/* TRUST BAR */
+.trust-bar{
+  background:var(--teal);
+  display:flex;align-items:center;justify-content:space-around;
+  padding:1.1rem 5vw;flex-wrap:wrap;gap:0.8rem;
+}
+.trust-item{
+  display:flex;align-items:center;gap:0.65rem;
+  color:rgba(255,255,255,0.82);font-size:0.8rem;letter-spacing:0.04em;
+}
+.trust-divider{width:1px;height:24px;background:rgba(255,255,255,0.18)}
+
+/* SECTIONS */
+section{padding:5.5rem 8vw}
+.section-tag{
+  font-size:0.69rem;font-weight:500;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:0.8rem;margin-bottom:0.7rem;
+}
+.section-tag::before{content:'';width:20px;height:1px;background:var(--gold)}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.85rem,3.3vw,2.9rem);
+  font-weight:300;line-height:1.15;color:var(--ink);
+}
+.section-title em{font-style:italic;color:var(--teal)}
+
+/* ABOUT */
+.about{background:var(--off)}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;margin-top:2.8rem;
+}
+.about-text p{
+  font-size:0.91rem;color:var(--muted);
+  line-height:1.9;margin-bottom:1.1rem;font-weight:300;
+}
+.about-text p.lead{color:var(--ink);font-weight:400;font-size:0.95rem}
+.about-features{display:flex;flex-direction:column;gap:0.9rem;margin-top:1.6rem}
+.feature-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:0.9rem 1.1rem;background:var(--white);
+  border-left:2px solid var(--gold);
+  transition:border-color 0.2s,transform 0.2s;
+}
+.feature-item:hover{border-color:var(--teal);transform:translateX(3px)}
+.feature-text strong{font-weight:600;font-size:0.87rem;color:var(--ink);display:block;margin-bottom:0.15rem}
+.feature-text span{font-size:0.79rem;color:var(--muted)}
+.about-photos{
+  display:grid;grid-template-columns:1fr 1fr;
+  grid-template-rows:210px 210px;gap:0.7rem;
+}
+.a-photo{border-radius:1px;overflow:hidden;position:relative}
+.a-photo img{transition:transform 0.5s ease}
+.a-photo:hover img{transform:scale(1.05)}
+.a-photo-1{grid-column:1/2;grid-row:1/3}
+.a-photo-2{grid-column:2/3;grid-row:1/2}
+.a-photo-3{grid-column:2/3;grid-row:2/3}
+.a-badge{
+  position:absolute;bottom:0.8rem;left:0.8rem;
+  background:var(--teal);color:#fff;
+  padding:0.38rem 0.9rem;font-size:0.68rem;
+  font-weight:600;letter-spacing:0.07em;text-transform:uppercase;
+}
+
+/* SERVICES */
+.services{background:var(--white)}
+.services-hd{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:2.8rem;flex-wrap:wrap;gap:1rem;
+}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);border:1px solid var(--border);
+}
+.svc{
+  background:var(--white);padding:2rem 1.8rem;
+  transition:background 0.25s;position:relative;overflow:hidden;
+}
+.svc::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.svc:hover{background:var(--teal-light)}
+.svc:hover::after{transform:scaleX(1)}
+.svc-icon{font-size:1.5rem;margin-bottom:0.7rem}
+.svc-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.68rem;color:var(--gold);font-weight:600;
+  letter-spacing:0.12em;margin-bottom:0.5rem;
+}
+.svc h3{font-size:0.91rem;font-weight:600;color:var(--ink);margin-bottom:0.45rem}
+.svc p{font-size:0.79rem;color:var(--muted);line-height:1.7}
+
+/* PHOTO BREAK */
+.photo-break{height:400px;position:relative;overflow:hidden;background:var(--teal-dark)}
+.pb-img{
+  position:absolute;inset:-60px;
+  background:url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1200&q=80') center 30%/cover;
+  transition:transform 0.1s linear;
+}
+.pb-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(7,53,50,0.9) 0%,rgba(7,53,50,0.65) 100%);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;padding:2rem;
+}
+.pb-overlay blockquote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.3rem,3.2vw,2.4rem);
+  font-weight:300;font-style:italic;
+  color:#fff;line-height:1.35;max-width:650px;margin-bottom:0.9rem;
+}
+.pb-overlay cite{
+  font-size:0.75rem;color:var(--gold);
+  letter-spacing:0.1em;text-transform:uppercase;font-style:normal;
+}
+
+/* TEAM */
+.team{background:var(--teal)}
+.team .section-tag{color:var(--gold)}
+.team .section-tag::before{background:var(--gold)}
+.team .section-title{color:#fff}
+.team-sub{color:rgba(255,255,255,0.58);font-size:0.87rem;margin-top:0.6rem;max-width:460px}
+.team-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:2.8rem;
+}
+.team-card{
+  border:1px solid rgba(255,255,255,0.1);overflow:hidden;
+  background:rgba(255,255,255,0.05);
+  transition:transform 0.3s,border-color 0.3s;
+}
+.team-card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,0.4)}
+.team-photo{height:240px;overflow:hidden;background:rgba(255,255,255,0.05)}
+.team-photo img{transition:transform 0.5s ease}
+.team-card:hover .team-photo img{transform:scale(1.04)}
+.team-body{padding:1.5rem 1.4rem}
+.team-card h3{font-size:0.97rem;font-weight:600;color:#fff;margin-bottom:0.22rem}
+.team-role{
+  font-size:0.7rem;color:var(--gold);
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem;
+}
+.team-card p{font-size:0.79rem;color:rgba(255,255,255,0.53);line-height:1.7}
+
+/* GALLERY */
+.gallery{background:var(--off);padding-bottom:0}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:250px 250px;
+  gap:0.5rem;margin-top:2.8rem;
+}
+.g-item{overflow:hidden;position:relative}
+.g-item img{transition:transform 0.5s ease;width:100%;height:100%;object-fit:cover}
+.g-item:hover img{transform:scale(1.06)}
+.g-1{grid-row:1/3;grid-column:1/2}
+.g-2{grid-row:1/2;grid-column:2/3}
+.g-3{grid-row:1/2;grid-column:3/4}
+.g-4{grid-row:2/3;grid-column:2/3}
+.g-5{grid-row:2/3;grid-column:3/4}
+.g-overlay{
+  position:absolute;inset:0;
+  background:rgba(7,53,50,0);
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.3s;
+}
+.g-item:hover .g-overlay{background:rgba(7,53,50,0.28)}
+.g-icon{color:#fff;font-size:1.4rem;opacity:0;transform:scale(0.7);transition:all 0.3s}
+.g-item:hover .g-icon{opacity:1;transform:scale(1)}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--white)}
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.4rem;margin-top:2.8rem;
+}
+.testi-card{
+  background:var(--off);border:1px solid var(--border);padding:2rem;
+  position:relative;transition:border-color 0.2s,transform 0.2s;
+}
+.testi-card:hover{border-color:var(--teal);transform:translateY(-3px)}
+.testi-q{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem;color:var(--gold);line-height:1;
+  position:absolute;top:0.9rem;right:1.3rem;opacity:0.32;
+}
+.testi-stars{color:var(--gold);font-size:0.82rem;margin-bottom:0.7rem;letter-spacing:0.05em}
+.testi-line{width:22px;height:1px;background:var(--gold);margin-bottom:0.6rem}
+.testi-card p{
+  font-size:0.85rem;color:var(--muted);
+  line-height:1.85;font-style:italic;margin-bottom:1.4rem;
+}
+.testi-author strong{font-size:0.83rem;color:var(--ink);font-weight:600;display:block}
+.testi-author span{font-size:0.73rem;color:var(--muted)}
+.rating-strip{
+  background:var(--teal);color:#fff;
+  padding:2rem 3rem;margin-top:2.8rem;
+  display:flex;align-items:center;
+  justify-content:space-around;flex-wrap:wrap;gap:1.5rem;
+}
+.r-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;color:var(--gold);line-height:1;
+}
+.r-lbl{font-size:0.76rem;color:rgba(255,255,255,0.58);margin-top:0.2rem}
+.r-vdiv{width:1px;height:40px;background:rgba(255,255,255,0.16)}
+.r-det strong{display:block;color:#fff;font-size:0.93rem;margin-bottom:0.18rem}
+.r-det span{font-size:0.76rem;color:rgba(255,255,255,0.53)}
+
+/* CONTACT */
+.contact{background:var(--off)}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1.1fr;
+  gap:4rem;margin-top:2.8rem;align-items:start;
+}
+.contact-info{display:flex;flex-direction:column}
+.c-item{
+  display:flex;gap:1.1rem;align-items:flex-start;
+  padding:1.4rem 0;border-bottom:1px solid var(--border);
+}
+.c-item:first-child{padding-top:0}
+.c-item:last-child{border:none}
+.c-icon{
+  width:42px;height:42px;flex-shrink:0;
+  border:1px solid var(--border);background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;color:var(--teal);
+  transition:background 0.2s,border-color 0.2s;
+}
+.c-item:hover .c-icon{background:var(--teal);color:#fff;border-color:var(--teal)}
+.c-item h4{
+  font-size:0.68rem;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--muted);margin-bottom:0.38rem;
+}
+.c-item p,.c-item a{
+  font-size:0.87rem;color:var(--ink);
+  text-decoration:none;display:block;line-height:1.7;transition:color 0.2s;
+}
+.c-item a:hover{color:var(--teal)}
+.map-box{
+  width:100%;height:210px;margin-top:1.4rem;
+  border:1px solid var(--border);background:var(--teal-light);
+  overflow:hidden;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:0.5rem;
+  color:var(--teal);font-size:0.84rem;
+}
+.map-box a{
+  background:var(--teal);color:#fff;
+  padding:0.5rem 1.2rem;font-size:0.76rem;
+  font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;margin-top:0.4rem;transition:background 0.2s;
+}
+.map-box a:hover{background:var(--teal-mid)}
+.contact-form{background:var(--white);padding:2.4rem;border:1px solid var(--border)}
+.form-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:400;color:var(--ink);margin-bottom:1.4rem;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:0.9rem}
+.form-full{grid-column:1/-1}
+.form-group{display:flex;flex-direction:column;gap:0.38rem}
+.form-group label{
+  font-size:0.68rem;text-transform:uppercase;
+  letter-spacing:0.08em;color:var(--muted);font-weight:500;
+}
+.form-group input,.form-group select,.form-group textarea{
+  border:1px solid var(--border);background:var(--off);
+  padding:0.72rem 0.95rem;font-family:'Outfit',sans-serif;
+  font-size:0.86rem;color:var(--ink);outline:none;
+  transition:border-color 0.2s,background 0.2s;
+  resize:none;-webkit-appearance:none;border-radius:0;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--teal);background:var(--white);
+}
+.form-submit{
+  width:100%;background:var(--teal);color:#fff;
+  padding:1rem;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-size:0.82rem;
+  font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  margin-top:0.4rem;transition:all 0.2s;
+}
+.form-submit:hover{background:var(--teal-mid);transform:translateY(-1px)}
+.form-submit:disabled{opacity:0.7;cursor:default;transform:none}
+
+/* FOOTER */
+footer{
+  background:var(--ink);color:rgba(255,255,255,0.52);
+  padding:4rem 8vw 2rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:4rem;margin-bottom:3rem;
+  padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.f-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:400;color:#fff;margin-bottom:0.75rem;
+}
+.f-logo span{color:var(--gold)}
+.f-tagline{font-size:0.81rem;line-height:1.8;max-width:255px;margin-bottom:1.4rem}
+.f-ig{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.76rem;color:var(--gold);text-decoration:none;
+  border:1px solid rgba(201,168,76,0.28);padding:0.42rem 0.95rem;
+  transition:all 0.2s;
+}
+.f-ig:hover{background:var(--gold);color:var(--ink)}
+.footer-col h4{
+  font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;
+  color:var(--gold);margin-bottom:1.1rem;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.footer-col ul li a{
+  font-size:0.8rem;color:rgba(255,255,255,0.48);
+  text-decoration:none;transition:color 0.2s;
+}
+.footer-col ul li a:hover{color:#fff}
+.footer-col p{font-size:0.8rem;line-height:1.85}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:0.7rem;
+}
+.footer-bottom p{font-size:0.73rem}
+.footer-bottom a{color:var(--gold);text-decoration:none}
+
+/* WHATSAPP FAB */
+.wa-fab{
+  position:fixed;bottom:1.6rem;right:1.6rem;
+  width:54px;height:54px;border-radius:50%;
+  background:#25d366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;z-index:300;
+  box-shadow:0 4px 18px rgba(37,211,102,0.38);
+  transition:transform 0.2s,box-shadow 0.2s;
+  animation:fabPop 0.5s 1s cubic-bezier(.34,1.56,.64,1) both;
+}
+.wa-fab:hover{transform:scale(1.1);box-shadow:0 6px 26px rgba(37,211,102,0.48)}
+.wa-ring{
+  position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid rgba(37,211,102,0.38);
+  animation:pulse 2.5s ease infinite;
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+.rl{opacity:0;transform:translateX(-28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rl.on{opacity:1;transform:translateX(0)}
+.rr{opacity:0;transform:translateX(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rr.on{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* KEYFRAMES */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes photoReveal{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:0;transform:scale(1.42)}}
+@keyframes fabPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:4rem 6vw 3rem;min-height:auto}
+  .hero-left::after{display:none}
+  .hero-right{min-height:420px}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .gallery-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:200px 200px 200px;
+  }
+  .g-1{grid-row:1/2;grid-column:1/3}
+  .g-2{grid-row:2/3;grid-column:1/2}
+  .g-3{grid-row:2/3;grid-column:2/3}
+  .g-4{grid-row:3/4;grid-column:1/2}
+  .g-5{grid-row:3/4;grid-column:2/3}
+  nav .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:640px){
+  section{padding:3.2rem 5vw}
+  .hero-left{padding:2.5rem 5vw}
+  .hero-stats{flex-wrap:wrap;gap:1.2rem}
+  .hero-card{left:1rem;right:1rem;bottom:1rem;padding:1.4rem}
+  .services-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:2rem}
+  .form-row{grid-template-columns:1fr}
+  .rating-strip{flex-direction:column;align-items:flex-start;padding:1.5rem 2rem;gap:1.2rem}
+  .r-vdiv{display:none}
+  .photo-break{height:300px}
+  .trust-bar{flex-direction:column;align-items:flex-start;padding:1rem 5vw;gap:0.7rem}
+  .trust-divider{display:none}
+  .gallery-grid{
+    grid-template-columns:1fr;
+    grid-template-rows:repeat(5,180px);
+  }
+  .g-1,.g-2,.g-3,.g-4,.g-5{grid-column:1/2;grid-row:auto}
+  .about-photos{
+    grid-template-columns:1fr;
+    grid-template-rows:220px 160px 160px;
+  }
+  .a-photo-1,.a-photo-2,.a-photo-3{grid-column:1/2;grid-row:auto}
+  .services-hd{flex-direction:column;align-items:flex-start}
+  .contact-form{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><span class="nav-dot"></span>Elite Dental Care</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+919916301540" class="nav-cta">Book Appointment</a>
+  <button class="hamburger" id="ham" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mob">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#team" onclick="closeMob()">Team</a>
+  <a href="#testimonials" onclick="closeMob()">Reviews</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="tel:+919916301540" class="mob-cta">📞 Book Appointment</a>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Koramangala, Bangalore</div>
+    <h1 class="hero-h1">Your smile,<br><em>perfected.</em></h1>
+    <p class="hero-sub">Complete, painless dental care in the heart of Koramangala. Advanced treatments, expert doctors, and a genuinely calming experience.</p>
+    <div class="hero-actions">
+      <a href="tel:+919916301540" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+      <div><div class="stat-num">52+</div><div class="stat-label">Reviews</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Doctors</div></div>
+      <div><div class="stat-num">12+</div><div class="stat-label">Treatments</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-card">
+      <h3>Visit Us Today</h3>
+      <p class="hero-card-addr">618, 80 Feet Road, Near Maharaja Signal, 4th Block, Koramangala</p>
+      <div class="hero-hours">
+        <div class="hour-row"><strong>Mon – Sat</strong><span>9:00 AM – 9:00 PM</span></div>
+        <div class="hour-row"><strong>Sunday</strong><span>9:00 AM – 5:00 PM</span></div>
+      </div>
+      <div class="hero-phones">
+        <a href="tel:+919916301540" class="h-phone">📞 +91 99163 01540</a>
+        <a href="tel:+919605098503" class="h-phone">📞 +91 96050 98503</a>
+        <a href="tel:+919449051190" class="h-phone">📞 +91 94490 51190</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">✦ Painless Treatments</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">✦ Laser Dentistry</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">✦ 4.9★ Rated</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">✦ 3 Expert Doctors</div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">✦ Advanced Technology</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal"><div class="section-tag">About the Clinic</div></div>
+  <h2 class="section-title reveal">A complete care for<br><em>every smile</em></h2>
+  <div class="about-grid">
+    <div class="about-text rl">
+      <p class="lead">Step into Elite Dental Care — a haven of holistic dental solutions in the heart of Koramangala. Our team of skilled professionals uses the latest advancements in dental technology to ensure your complete oral wellness.</p>
+      <p>With a patient-centric approach and a calming ambiance, we transform your dental journey into a genuinely stress-free experience. Every treatment is customised to your unique needs.</p>
+      <div class="about-features">
+        <div class="feature-item reveal d1"><div class="feature-text"><strong>Painless Treatments</strong><span>Advanced techniques ensuring comfort throughout every procedure</span></div></div>
+        <div class="feature-item reveal d2"><div class="feature-text"><strong>Latest Technology</strong><span>Laser dentistry, implants, and modern diagnostic equipment</span></div></div>
+        <div class="feature-item reveal d3"><div class="feature-text"><strong>Personalised Plans</strong><span>Customised treatment strategies tailored to your oral health</span></div></div>
+      </div>
+    </div>
+    <div class="about-photos rr">
+      <div class="a-photo a-photo-1">
+        <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&q=80" alt="Clinic interior">
+        <div class="a-badge">Modern Clinic</div>
+      </div>
+      <div class="a-photo a-photo-2">
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&q=80" alt="Dental treatment">
+      </div>
+      <div class="a-photo a-photo-3">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&q=80" alt="Dental care">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-hd">
+    <div><div class="section-tag reveal">What We Offer</div><h2 class="section-title reveal">Our <em>services</em></h2></div>
+    <a href="tel:+919916301540" class="btn-primary reveal">Book Consultation</a>
+  </div>
+  <div class="services-grid">
+    <div class="svc reveal d1"><div class="svc-icon">🦷</div><div class="svc-num">01</div><h3>Root Canal Treatment</h3><p>Gentle, safe RCT that relieves pain and saves your natural tooth with minimal discomfort.</p></div>
+    <div class="svc reveal d2"><div class="svc-icon">🔩</div><div class="svc-num">02</div><h3>Dental Implants</h3><p>Permanent, natural-looking tooth replacements using the latest implant technology.</p></div>
+    <div class="svc reveal d3"><div class="svc-icon">⚡</div><div class="svc-num">03</div><h3>Laser Dentistry</h3><p>Advanced laser treatments for precise, painless, and faster-healing procedures.</p></div>
+    <div class="svc reveal d1"><div class="svc-icon">👑</div><div class="svc-num">04</div><h3>Crowns & Bridges</h3><p>Ceramic crowns and bridges for a natural appearance and long-term durability.</p></div>
+    <div class="svc reveal d2"><div class="svc-icon">✨</div><div class="svc-num">05</div><h3>Scaling & Polishing</h3><p>Professional deep cleaning to remove plaque, tartar, and restore gum health.</p></div>
+    <div class="svc reveal d3"><div class="svc-icon">🌟</div><div class="svc-num">06</div><h3>Smile Enhancement</h3><p>Cosmetic bonding, gap correction, and makeovers to boost your confidence.</p></div>
+    <div class="svc reveal d1"><div class="svc-icon">🛠️</div><div class="svc-num">07</div><h3>Tooth Extractions</h3><p>Including wisdom tooth removal — performed with care and minimal recovery time.</p></div>
+    <div class="svc reveal d2"><div class="svc-icon">🔬</div><div class="svc-num">08</div><h3>Composite Fillings</h3><p>Tooth-coloured fillings that blend seamlessly with your natural teeth.</p></div>
+    <div class="svc reveal d3"><div class="svc-icon">🛡️</div><div class="svc-num">09</div><h3>Preventive Dentistry</h3><p>Customised plans to keep your smile healthy before problems develop.</p></div>
+  </div>
+</section>
+
+<!-- PHOTO BREAK (Parallax) -->
+<div class="photo-break" id="pb">
+  <div class="pb-img" id="pbImg"></div>
+  <div class="pb-overlay">
+    <blockquote class="reveal">"Let us partner in making your smile healthier, brighter, and more confident."</blockquote>
+    <cite class="reveal d2">— Elite Dental Care, Koramangala</cite>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="reveal"><div class="section-tag">Our Doctors</div></div>
+  <h2 class="section-title reveal">Meet the <em>team</em></h2>
+  <p class="team-sub reveal">A dedicated team of specialists committed to your comfort and a perfect smile.</p>
+  <div class="team-grid">
+    <div class="team-card reveal d1">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80" alt="Dr. Arun Tony Lawrence"></div>
+      <div class="team-body">
+        <h3>Dr. Arun Tony Lawrence</h3>
+        <div class="team-role">Dentist — BDS, BIDS Bangalore</div>
+        <p>Graduated from Bangalore Institute of Dental Sciences. Known for expert, friendly care that makes every patient feel at ease from their very first visit.</p>
+      </div>
+    </div>
+    <div class="team-card reveal d2">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80" alt="Dr. Linu Das"></div>
+      <div class="team-body">
+        <h3>Dr. Linu Das</h3>
+        <div class="team-role">Dental Surgeon</div>
+        <p>An accomplished dental surgeon with a highly approachable style. Patients consistently praise her professionalism and warm, reassuring presence.</p>
+      </div>
+    </div>
+    <div class="team-card reveal d3">
+      <div class="team-photo"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=80" alt="Dr. Devipriya"></div>
+      <div class="team-body">
+        <h3>Dr. Devipriya</h3>
+        <div class="team-role">Dentist</div>
+        <p>A core part of the Elite team, specialising in holistic patient care. Highly recommended for delivering painless, confident, and lasting results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="reveal"><div class="section-tag">Our Clinic</div></div>
+  <h2 class="section-title reveal">A space built for<br><em>your comfort</em></h2>
+  <div class="gallery-grid">
+    <div class="g-item g-1 reveal"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=80" alt="Dental clinic"><div class="g-overlay"><span class="g-icon">✦</span></div></div>
+    <div class="g-item g-2 reveal d1"><img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=500&q=80" alt="Dental equipment"><div class="g-overlay"><span class="g-icon">✦</span></div></div>
+    <div class="g-item g-3 reveal d2"><img src="https://images.unsplash.com/photo-1571942676516-bcab84649e44?w=500&q=80" alt="Dental treatment"><div class="g-overlay"><span class="g-icon">✦</span></div></div>
+    <div class="g-item g-4 reveal d3"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=500&q=80" alt="Patient care"><div class="g-overlay"><span class="g-icon">✦</span></div></div>
+    <div class="g-item g-5 reveal d4"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=500&q=80" alt="Dental consultation"><div class="g-overlay"><span class="g-icon">✦</span></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="reveal"><div class="section-tag">Patient Stories</div></div>
+  <h2 class="section-title reveal">What patients <em>say</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal d1">
+      <div class="testi-q">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-line"></div>
+      <p>Dr. Arun, Dr. Linu, and Dr. Devipriya were brilliant — professional, friendly, and made my root canal, tooth removal, and implant surprisingly painless.</p>
+      <div class="testi-author"><strong>Verified Patient</strong><span>Root Canal · Extraction · Implant</span></div>
+    </div>
+    <div class="testi-card reveal d2">
+      <div class="testi-q">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-line"></div>
+      <p>I was terrified of dentists before visiting Elite. The team made me feel completely at ease. Spotless, modern clinic — every procedure was totally painless.</p>
+      <div class="testi-author"><strong>Justdial Review</strong><span>General Consultation</span></div>
+    </div>
+    <div class="testi-card reveal d3">
+      <div class="testi-q">"</div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-line"></div>
+      <p>Best dental experience in Bangalore. My smile makeover completely changed my confidence. Highly recommend to anyone in Koramangala.</p>
+      <div class="testi-author"><strong>Justdial Review</strong><span>Smile Enhancement</span></div>
+    </div>
+  </div>
+  <div class="rating-strip reveal">
+    <div><div class="r-big">4.9</div><div class="r-lbl">Average Rating</div></div>
+    <div class="r-vdiv"></div>
+    <div class="r-det"><strong>42+ Reviews</strong><span>on Justdial</span></div>
+    <div class="r-vdiv"></div>
+    <div class="r-det"><strong>5.0 / 5.0</strong><span>on ProManage</span></div>
+    <div class="r-vdiv"></div>
+    <div class="r-det"><strong>Consistently Praised</strong><span>Painless · Expert · Friendly</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal"><div class="section-tag">Get in Touch</div></div>
+  <h2 class="section-title reveal">Book your <em>appointment</em></h2>
+  <div class="contact-grid">
+    <div class="rl">
+      <div class="contact-info">
+        <div class="c-item"><div class="c-icon">📍</div><div><h4>Address</h4><p>618, 80 Feet Road, Near Maharaja Signal<br>Inside UMC Koramangala, 4th Block<br>Bengaluru, Karnataka – 560034</p></div></div>
+        <div class="c-item"><div class="c-icon">📞</div><div><h4>Phone / WhatsApp</h4><a href="tel:+919916301540">+91 99163 01540</a><a href="tel:+919605098503">+91 96050 98503</a><a href="tel:+919449051190">+91 94490 51190</a></div></div>
+        <div class="c-item"><div class="c-icon">🕐</div><div><h4>Clinic Hours</h4><p>Monday – Saturday: 9:00 AM – 9:00 PM<br>Sunday: 9:00 AM – 5:00 PM</p></div></div>
+        <div class="c-item"><div class="c-icon">📸</div><div><h4>Instagram</h4><a href="https://instagram.com/elitedentalcarekormangala" target="_blank">@elitedentalcarekormangala</a></div></div>
+      </div>
+      <div class="map-box">
+        <span style="font-size:2rem">📍</span>
+        <span>618, 80 Feet Road, Koramangala</span>
+        <a href="https://maps.google.com/?q=Elite+Dental+Care+Koramangala+Bangalore" target="_blank">Open in Google Maps →</a>
+      </div>
+    </div>
+    <div class="contact-form rr">
+      <div class="form-title">Request a Callback</div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 00000 00000"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-full"><label>Service Required</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Root Canal Treatment</option>
+            <option>Dental Implants</option>
+            <option>Laser Dentistry</option>
+            <option>Crowns & Bridges</option>
+            <option>Scaling & Polishing</option>
+            <option>Tooth Extraction / Wisdom Tooth</option>
+            <option>Smile Enhancement</option>
+            <option>Composite Fillings</option>
+            <option>General Consultation</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-full"><label>Preferred Time</label><input type="text" placeholder="e.g. Tuesday evening"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group form-full"><label>Message (Optional)</label><textarea rows="3" placeholder="Any details about your concern..."></textarea></div>
+      </div>
+      <button class="form-submit" id="formBtn" onclick="submitForm()">Request Callback →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-logo">Elite Dental <span>Care</span></div>
+      <p class="f-tagline">A complete care for your smile. Advanced, painless dental treatments in the heart of Koramangala, Bangalore.</p>
+      <a href="https://instagram.com/elitedentalcarekormangala" target="_blank" class="f-ig">✦ @elitedentalcarekormangala</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Root Canal Treatment</a></li>
+        <li><a href="#services">Dental Implants</a></li>
+        <li><a href="#services">Laser Dentistry</a></li>
+        <li><a href="#services">Crowns & Bridges</a></li>
+        <li><a href="#services">Smile Enhancement</a></li>
+        <li><a href="#services">Preventive Dentistry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>618, 80 Feet Road<br>Near Maharaja Signal, 4th Block<br>Koramangala, Bengaluru – 560034<br><br>+91 99163 01540<br>+91 96050 98503</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Elite Dental Care, Koramangala. All rights reserved.</p>
+    <p>Sample website by <a href="#">PixelRise Studio</a></p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a href="https://wa.me/919916301540" target="_blank" class="wa-fab" aria-label="WhatsApp us">
+  <div class="wa-ring"></div>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// Hamburger
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mob');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+function closeMob() {
+  ham.classList.remove('open');
+  mob.classList.remove('open');
+}
+// Close on outside click
+document.addEventListener('click', e => {
+  if (!ham.contains(e.target) && !mob.contains(e.target)) closeMob();
+});
+
+// Nav scroll shadow
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Parallax (desktop only)
+const heroBg = document.getElementById('heroBg');
+const pbImg = document.getElementById('pbImg');
+const pb = document.getElementById('pb');
+function onScroll() {
+  if (window.innerWidth < 768) return;
+  const sy = window.scrollY;
+  if (heroBg) heroBg.style.transform = `translateY(${sy * 0.22}px)`;
+  if (pbImg && pb) {
+    const rect = pb.getBoundingClientRect();
+    const off = (rect.top + rect.height / 2 - window.innerHeight / 2) * 0.18;
+    pbImg.style.transform = `translateY(${off}px)`;
+  }
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Scroll reveal
+const revEls = document.querySelectorAll('.reveal, .rl, .rr');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revEls.forEach(el => obs.observe(el));
+
+// Form
+function submitForm() {
+  const btn = document.getElementById('formBtn');
+  btn.textContent = '✓ Request Sent — We\'ll call you shortly!';
+  btn.style.background = '#1a7068';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
